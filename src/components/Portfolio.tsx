@@ -57,7 +57,7 @@ export default function Portfolio() {
           maskImage: 'radial-gradient(circle at center, black 0%, transparent 65%)' 
         }}
       >
-        <img src={glassLeft} alt="" className="w-full h-full object-cover scale-150 transform -scale-x-100" />
+        <img src={glassLeft} alt="" loading="lazy" className="w-full h-full object-cover scale-150 transform -scale-x-100" />
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
@@ -109,11 +109,14 @@ export default function Portfolio() {
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Ver projeto ${project.title}`}
                 className="w-full lg:flex-1 lg:w-full group relative cursor-pointer overflow-hidden lg:rounded-2xl lg:border lg:border-white/10 aspect-video block"
               >
                 <img 
                   src={project.image} 
                   alt={project.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"
                 />
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors" />

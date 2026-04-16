@@ -138,6 +138,7 @@ export default function App() {
                 </div>
                 <button 
                   onClick={() => setIsMenuOpen(false)}
+                  aria-label="Fechar menu"
                   className="p-4 text-white bg-white/5 rounded-full border border-white/10 active:scale-95 transition-all"
                 >
                   <X className="w-6 h-6" />
@@ -193,6 +194,7 @@ export default function App() {
             loop 
             muted 
             playsInline 
+            preload="auto"
             className="w-full h-full object-cover opacity-50"
           >
             <source src={heroVideo} type="video/mp4" />
@@ -217,6 +219,7 @@ export default function App() {
           <div className="flex items-center gap-4">
              <button 
               onClick={() => setIsMenuOpen(true)}
+              aria-label="Abrir menu"
               className="p-3 text-gray-300 hover:text-white transition-colors border border-white/10 rounded-xl md:hidden bg-white/5 backdrop-blur-sm"
             >
               <Menu className="w-6 h-6" />
@@ -279,7 +282,7 @@ export default function App() {
             maskImage: 'radial-gradient(circle at center, black 0%, transparent 70%)' 
           }}
         >
-          <img src={glassRight} alt="" className="w-full h-full object-cover scale-150" />
+          <img src={glassRight} alt="" loading="lazy" className="w-full h-full object-cover scale-150" />
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
@@ -388,7 +391,7 @@ export default function App() {
             maskImage: 'radial-gradient(circle at center, black 0%, transparent 70%)' 
           }}
         >
-          <img src={glassLeft} alt="" className="w-full h-full object-cover scale-150" />
+          <img src={glassLeft} alt="" loading="lazy" className="w-full h-full object-cover scale-150" />
         </div>
 
         <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
@@ -450,7 +453,7 @@ export default function App() {
             maskImage: 'radial-gradient(circle at center, black 0%, transparent 60%)' 
           }}
         >
-          <img src={glassRight} alt="" className="w-full h-full object-cover scale-125" />
+          <img src={glassRight} alt="" loading="lazy" className="w-full h-full object-cover scale-125" />
         </div>
 
         <div className="mt-40 mb-10 w-full overflow-hidden relative z-10">
@@ -478,6 +481,8 @@ export default function App() {
                     <img 
                       src={`https://cdn.simpleicons.org/${tech.slug}/9ca3af`}
                       alt={tech.name}
+                      loading="lazy"
+                      decoding="async"
                       onMouseOver={(e) => (e.currentTarget.src = `https://cdn.simpleicons.org/${tech.slug}/ffffff`)}
                       onMouseOut={(e) => (e.currentTarget.src = `https://cdn.simpleicons.org/${tech.slug}/9ca3af`)}
                       className="w-12 h-12 md:w-16 md:h-16 transition-colors duration-300" 
@@ -498,6 +503,8 @@ export default function App() {
                     <img 
                       src={`https://cdn.simpleicons.org/${tech.slug}/9ca3af`}
                       alt={tech.name}
+                      loading="lazy"
+                      decoding="async"
                       onMouseOver={(e) => (e.currentTarget.src = `https://cdn.simpleicons.org/${tech.slug}/ffffff`)}
                       onMouseOut={(e) => (e.currentTarget.src = `https://cdn.simpleicons.org/${tech.slug}/9ca3af`)}
                       className="w-12 h-12 md:w-16 md:h-16 transition-colors duration-300" 
